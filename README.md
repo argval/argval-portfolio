@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# argval-portfolio
 
-## Getting Started
+Personal portfolio website of [Anurag Vallur](https://github.com/argval),
+an AI/ML Engineer based in Bengaluru.
 
-First, run the development server:
+## Status
+
+Early development. The site is built on the Next.js App Router with the
+project structure, fonts and theming in place; the portfolio content and
+sections are being built on top of that foundation.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | [Next.js 16.1.6](https://nextjs.org) (App Router) |
+| UI library | [React 19.2.3](https://react.dev) |
+| Language | [TypeScript 5](https://www.typescriptlang.org) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss`) |
+| Fonts | [Geist](https://vercel.com/font) Sans & Mono, loaded with `next/font` |
+| Linting | ESLint 9 with `eslint-config-next` |
+| Package manager | [Bun](https://bun.sh) (`bun.lock` is committed) |
+
+Dark mode follows the visitor's system preference
+(`prefers-color-scheme`) through CSS variables defined in `app/globals.css`.
+
+## Local development
+
+Install dependencies and start the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+The page auto-updates as you edit files under `app/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts defined in `package.json`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run build   # Production build (next build)
+bun run start   # Serve the production build (next start)
+bun run lint    # Lint the codebase (eslint)
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+argval-portfolio/
+├── app/
+│   ├── layout.tsx    # Root layout, metadata and Geist font setup
+│   ├── page.tsx      # Home page
+│   ├── globals.css   # Tailwind import, theme variables, dark mode
+│   └── favicon.ico
+├── public/           # Static assets served from the site root
+├── next.config.ts    # Next.js configuration
+├── tsconfig.json     # TypeScript configuration
+└── package.json      # Dependencies and scripts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Anurag Vallur — AI/ML Engineer, Bengaluru.
+GitHub: [@argval](https://github.com/argval)
